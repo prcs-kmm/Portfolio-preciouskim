@@ -1,156 +1,266 @@
-/* ---------- COLORS (you can change these later) ---------- */
-:root {
-  --bg: #f1f4f7;
-  --ink: #14213d;
-  --muted: #4a5568;
-  --accent: #2f5bea;
+/* ---------- BASE ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
 }
 
-/* ---------- WHOLE PAGE ---------- */
 body {
-  margin: 0;
-  padding: 40px 24px;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Georgia, serif;
-  font-size: 1.15rem;
-  line-height: 1.7;
+  font-family: "Sora", Arial, sans-serif;
+  background: #fff;
+  color: #000;
 }
 
-/* ---------- HEADINGS ---------- */
-h1 {
-  font-family: Arial, sans-serif;
-  font-size: 3rem;
-  margin: 0;
+/* ---------- NAVBAR ---------- */
+.navbar .nav-link {
+  color: #000;
+  font-size: 0.9rem;
 }
 
-h2 {
-  font-family: Arial, sans-serif;
-  font-size: 1.8rem;
-  margin: 0 0 12px;
-  padding-top: 24px;
-  border-top: 2px solid var(--ink);
+.navbar .nav-link:hover {
+  text-decoration: underline;
 }
 
-/* ---------- TEXT ---------- */
-p {
-  color: var(--muted);
-  max-width: 60ch;
-}
-
-#about {
-  margin-top: 48px;
-}
-
-/* ---------- SKILLS ---------- */
-#skills {
-  margin-top: 48px;
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.skill-list li {
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  padding: 8px 18px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-}
-/* ---------- SOCIAL LINKS ---------- */
-.social-links {
-  display: flex;
-  gap: 12px;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 24px;
-}
-
-.social-links a {
-  display: inline-block;
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 8px 18px;
-  border: 2px solid var(--ink);
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #000;
+  color: #fff;
   border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
-.social-links a:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: white;
+.logo-mark.light {
+  background: #fff;
+  color: #000;
+}
+
+/* ---------- HERO ---------- */
+.hero-line {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.35;
+  margin: 0 0 0.3rem;
+}
+
+.outlined {
+  display: inline-block;
+  padding: 0 0.35em;
+  border: 2px solid #000;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  border-radius: 6px;
+  color: #000;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.social-btn.filled,
+.social-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- SECTION TITLES ---------- */
+.section-title {
+  text-align: center;
+  font-weight: 400;
+  margin-bottom: 2.5rem;
+}
+
+.section-title strong,
+.about-title strong {
+  font-weight: 700;
+}
+
+.about-title {
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- IMAGE PLACEHOLDERS ---------- */
+/* Each .art box shows a dashed placeholder until its picture exists.
+   When the picture loads, the script in the HTML adds "has-img" and the placeholder disappears. */
+.art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  border: 2px dashed #999;
+  border-radius: 14px;
+  color: #777;
+  font-size: 0.85rem;
+  overflow: hidden;
+}
+
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.art.has-img {
+  border-color: transparent;
+  padding: 0;
+}
+
+.art.has-img .art-label {
+  display: none;
+}
+
+.art-hero {
+  aspect-ratio: 1;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.art-about {
+  aspect-ratio: 1;
+}
+
+.art-about.has-img {
+  border: 2px solid #000;
+}
+
+.art-about.has-img img {
+  object-fit: cover;
+}
+
+.art-project {
+  aspect-ratio: 16 / 10;
+  border-color: #555;
+  color: #999;
+  background: #1a1a1a;
+}
+
+.art-project.has-img img {
+  object-fit: cover;
+}
+
+/* ---------- SKILL BOXES ---------- */
+.skill-box {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid #000;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.skill-box i {
+  font-size: 2rem;
+}
+
+.skill-box:hover,
+.skill-box.active {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- EXPERIENCE CARDS ---------- */
+.exp-card {
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+
+.exp-card.alt {
+  background: #262626;
+}
+
+.exp-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.exp-date {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.exp-text {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+/* ---------- PROJECT CARDS ---------- */
+.project-card {
+  position: relative;
+  height: 100%;
+  padding: 1rem 1rem 1.25rem;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #121212;
+}
+
+.project-num {
+  margin: 1rem 0 0.25rem;
+  font-weight: 700;
+}
+
+.project-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.project-text {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.project-link {
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.project-link:hover {
+  color: #aaa;
 }
 
 /* ---------- CONTACT ---------- */
-#contact {
-  margin-top: 48px;
+.contact-heading {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-form {
-  display: grid;
-  gap: 8px;
-  max-width: 520px;
-}
-
-label {
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  margin-top: 8px;
-}
-
-input,
-textarea {
-  font-family: inherit;
-  font-size: 1rem;
-  padding: 10px 12px;
-  border: 2px solid #c9d2dc;
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 12px 28px;
+  border: 2px solid #ffffff;
   border-radius: 6px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-input:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--accent);
+.contact-btn:hover {
+  background: #000;
+  color: #fff;
 }
-
-button {
-  justify-self: start;
-  margin-top: 16px;
-  font-family: Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1rem;
-  padding: 12px 24px;
-  background: var(--ink);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: var(--accent);
-}
-
-#formStatus {
-  font-weight: bold;
-  min-height: 1.7em;
-}
-
-footer {
-  margin-top: 64px;
-  padding-top: 24px;
-  border-top: 1px solid #c9d2dc;
-  color: var(--muted);
-}
-
