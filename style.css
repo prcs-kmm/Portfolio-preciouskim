@@ -1,109 +1,258 @@
+/* ---------- COLORS AND FONTS (black and white only) ---------- */
+:root {
+  --black: #000;
+  --white: #fff;
+  --gray-50: #f5f5f5;
+  --gray-200: #e2e2e2;
+  --gray-500: #8a8a8a;
+  --gray-700: #3a3a3a;
+  --gray-900: #141414;
+  --mono: "Space Mono", ui-monospace, Consolas, monospace;
+}
+
 /* ---------- BASE ---------- */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 70px;
+  scroll-padding-top: 80px;
 }
 
 body {
   font-family: "Sora", Arial, sans-serif;
-  background: #fff;
-  color: #000;
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
 }
 
-/* ---------- NAVBAR ---------- */
-.navbar .nav-link {
-  color: #000;
-  font-size: 0.9rem;
+::selection {
+  background: var(--black);
+  color: var(--white);
 }
 
-.navbar .nav-link:hover {
-  text-decoration: underline;
+:focus-visible {
+  outline: 3px solid var(--gray-500);
+  outline-offset: 3px;
 }
 
+/* ---------- SCROLL REVEAL ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.d1 { transition-delay: 0.1s !important; }
+.d2 { transition-delay: 0.2s !important; }
+.d3 { transition-delay: 0.3s !important; }
+
+/* ---------- LOGO MARK ---------- */
 .logo-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 32px;
   height: 32px;
-  background: #000;
-  color: #fff;
+  background: var(--black);
+  color: var(--white);
   border-radius: 6px;
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .logo-mark.light {
-  background: #fff;
-  color: #000;
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ---------- NAVBAR ---------- */
+#mainNav {
+  background: var(--black);
+  border-bottom: 1px solid #222;
+  padding: 0.75rem 0;
+}
+
+#mainNav .navbar-brand {
+  color: var(--white);
+  font-size: 1.05rem;
+}
+
+#mainNav .navbar-toggler {
+  border-color: #444;
+}
+
+#mainNav .nav-link {
+  position: relative;
+  padding: 0.5rem 1rem;
+  color: #bbb;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+#mainNav .nav-link:hover,
+#mainNav .nav-link.active {
+  color: var(--white);
+}
+
+#mainNav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+
+#mainNav .nav-link:hover::after,
+#mainNav .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.btn-resume {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--white);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-resume:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+@media (max-width: 767.98px) {
+  #mainNav .navbar-nav { padding: 1rem 0 0.5rem; }
+  #mainNav .nav-link::after { left: 0; right: auto; width: 2rem; }
+  .btn-resume { margin-bottom: 0.5rem; }
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-solid,
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 13px 26px;
+  border: 2px solid var(--black);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.btn-solid {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-solid:hover {
+  background: var(--white);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--black);
+}
+
+.btn-line:hover {
+  background: var(--black);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.social-btn {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--black);
+  border-radius: 8px;
+  color: var(--black);
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.social-btn:hover {
+  background: var(--black);
+  color: var(--white);
+  transform: translateY(-2px);
 }
 
 /* ---------- HERO ---------- */
+.hero {
+  padding: 5.5rem 0 5rem;
+  background-color: var(--white);
+  background-image: radial-gradient(var(--gray-200) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+
+.hero-title {
+  margin: 0;
+  font-weight: 400;
+}
+
 .hero-line {
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  line-height: 1.35;
-  margin: 0 0 0.3rem;
+  display: block;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.hero-line strong {
+  font-weight: 800;
 }
 
 .outlined {
   display: inline-block;
-  padding: 0 0.35em;
-  border: 2px solid #000;
-  border-radius: 6px;
-  font-weight: 700;
+  padding: 0 0.3em;
+  border: 3px solid var(--black);
+  border-radius: 10px;
+  font-weight: 800;
 }
 
-.social-btn {
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #000;
-  border-radius: 6px;
-  color: #000;
-  font-size: 1.2rem;
-  text-decoration: none;
+.hero-text {
+  max-width: 52ch;
+  margin: 1.75rem 0 2rem;
+  color: var(--gray-700);
+  font-size: 1rem;
 }
 
-.social-btn.filled,
-.social-btn:hover {
-  background: #000;
-  color: #fff;
-}
-
-/* ---------- SECTION TITLES ---------- */
-.section-title {
-  text-align: center;
-  font-weight: 400;
-  margin-bottom: 2.5rem;
-}
-
-.section-title strong,
-.about-title strong {
-  font-weight: 700;
-}
-
-.about-title {
-  font-weight: 400;
-  margin-bottom: 1.5rem;
-}
-
-/* ---------- IMAGE PLACEHOLDERS ---------- */
-/* Each .art box shows a dashed placeholder until its picture exists.
-   When the picture loads, the script in the HTML adds "has-img" and the placeholder disappears. */
+/* ---------- IMAGE SPOTS ---------- */
+/* Each .art box is a styled placeholder. When your picture loads, the script
+   in the HTML adds "has-img" and the placeholder label disappears. */
 .art {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 1rem;
-  border: 2px dashed #999;
-  border-radius: 14px;
-  color: #777;
-  font-size: 0.85rem;
   overflow: hidden;
+  text-align: center;
+  border: 2px solid var(--black);
+  border-radius: 20px;
+  background-color: var(--white);
+  background-image: radial-gradient(var(--black) 1px, transparent 1px);
+  background-size: 16px 16px;
+  box-shadow: 10px 10px 0 var(--black);
 }
 
 .art img {
@@ -114,9 +263,18 @@ body {
   object-fit: contain;
 }
 
+.art-label {
+  padding: 0.6rem 1rem;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
 .art.has-img {
-  border-color: transparent;
-  padding: 0;
+  background-image: none;
 }
 
 .art.has-img .art-label {
@@ -133,134 +291,318 @@ body {
   aspect-ratio: 1;
 }
 
-.art-about.has-img {
-  border: 2px solid #000;
-}
-
 .art-about.has-img img {
   object-fit: cover;
 }
 
+/* ---------- MARQUEE BAND ---------- */
+.marquee {
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  padding: 1rem 0;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: scroll-left 28s linear infinite;
+}
+
+.marquee-track span {
+  display: inline-block;
+  margin: 0 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.marquee-track span::after {
+  content: "/";
+  margin-left: 3rem;
+  color: var(--gray-500);
+}
+
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- SECTIONS ---------- */
+.section {
+  padding: 6rem 0;
+}
+
+.section-gray {
+  background: var(--gray-50);
+}
+
+.section-dark {
+  background: var(--black);
+  color: var(--white);
+}
+
+.section-head {
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray-500);
+}
+
+.section-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.section-title strong {
+  font-weight: 800;
+}
+
+.section-head .section-title {
+  margin-bottom: 0;
+}
+
+.body-text {
+  max-width: 56ch;
+  color: var(--gray-700);
+}
+
+/* ---------- ABOUT FACTS ---------- */
+.facts {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 2px solid var(--black);
+}
+
+.facts li {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 0.95rem;
+}
+
+.facts span {
+  flex: 0 0 90px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray-500);
+  padding-top: 0.2rem;
+}
+
+/* ---------- SKILL CARDS ---------- */
+.skill-card {
+  position: relative;
+  height: 100%;
+  padding: 1.5rem 1.25rem 1.5rem;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 14px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.skill-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--black);
+}
+
+.skill-no {
+  position: absolute;
+  top: 1rem;
+  right: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--gray-500);
+}
+
+.skill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 1.5rem;
+  background: var(--black);
+  color: var(--white);
+  border-radius: 12px;
+  font-size: 1.7rem;
+}
+
+.skill-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.skill-card p {
+  margin: 0.25rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--gray-500);
+}
+
+/* ---------- PROJECT CARDS ---------- */
+.project-card {
+  height: 100%;
+  overflow: hidden;
+  background: var(--gray-900);
+  border: 1px solid #2c2c2c;
+  border-radius: 16px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--white);
+}
+
 .art-project {
   aspect-ratio: 16 / 10;
-  border-color: #555;
-  color: #999;
-  background: #1a1a1a;
+  border: 0;
+  border-bottom: 1px solid #2c2c2c;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #1a1a1a;
+  background-image: radial-gradient(#333 1px, transparent 1px);
+}
+
+.art-project .art-label {
+  background: var(--black);
+  border-color: #444;
+  color: #ccc;
 }
 
 .art-project.has-img img {
   object-fit: cover;
 }
 
-/* ---------- SKILL BOXES ---------- */
-.skill-box {
-  aspect-ratio: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 2px solid #000;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: background 0.2s, color 0.2s;
-}
-
-.skill-box i {
-  font-size: 2rem;
-}
-
-.skill-box:hover,
-.skill-box.active {
-  background: #000;
-  color: #fff;
-}
-
-/* ---------- EXPERIENCE CARDS ---------- */
-.exp-card {
-  border: 1px solid #333;
-  border-radius: 10px;
-  padding: 1.25rem 1.5rem;
-}
-
-.exp-card.alt {
-  background: #262626;
-}
-
-.exp-title {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-.exp-date {
-  font-size: 0.8rem;
-  color: #aaa;
-}
-
-.exp-text {
-  margin: 0.75rem 0 0;
-  font-size: 0.85rem;
-  color: #bbb;
-}
-
-/* ---------- PROJECT CARDS ---------- */
-.project-card {
+.project-body {
   position: relative;
-  height: 100%;
-  padding: 1rem 1rem 1.25rem;
-  border: 1px solid #333;
-  border-radius: 10px;
-  background: #121212;
+  padding: 1.25rem 1.5rem 1.5rem;
 }
 
 .project-num {
-  margin: 1rem 0 0.25rem;
-  font-weight: 700;
+  margin: 0 0 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--gray-500);
 }
 
 .project-title {
-  font-size: 1.05rem;
-  font-weight: 700;
   margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .project-text {
-  margin: 0.5rem 0 0.75rem;
-  font-size: 0.85rem;
+  margin: 0.6rem 0 2.5rem;
+  font-size: 0.88rem;
   color: #aaa;
 }
 
 .project-link {
-  color: #fff;
-  font-size: 1.1rem;
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--white);
+  border: 1px solid #555;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
 }
 
 .project-link:hover {
-  color: #aaa;
+  background: var(--white);
+  color: var(--black);
 }
 
 /* ---------- CONTACT ---------- */
+.contact {
+  padding: 7rem 0;
+  background-color: var(--white);
+  background-image: radial-gradient(var(--gray-200) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
 .contact-heading {
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  font-weight: 700;
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 800;
   line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 .contact-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 12px 28px;
-  border: 2px solid #ffffff;
-  border-radius: 6px;
-  color: #ffffff;
+  padding: 14px 30px;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: 8px;
   font-weight: 600;
   text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .contact-btn:hover {
-  background: #000;
-  color: #fff;
+  background: var(--black);
+  color: var(--white);
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--gray-500);
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  padding: 1.75rem 0;
+  background: var(--black);
+  color: var(--white);
+}
+
+.site-footer small {
+  color: #bbb;
+}
+
+.to-top {
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.to-top:hover {
+  text-decoration: underline;
+}
+
+/* ---------- SMALL SCREENS ---------- */
+@media (max-width: 767.98px) {
+  .section { padding: 4rem 0; }
+  .hero { padding: 3.5rem 0 3rem; }
+  .art { box-shadow: 6px 6px 0 var(--black); }
+}
+
+/* ---------- LESS MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
 }
